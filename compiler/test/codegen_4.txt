@@ -1,0 +1,59 @@
+class MathOperations {
+    public constructor();
+    public func factorial(n: integer) => integer;
+    public func power(base: integer, exp: integer) => integer;
+    public func isEven(num: integer) => integer;
+};
+
+implement MathOperations {
+    constructor() {
+        local version : integer;
+        version := 2;
+    }
+
+    func factorial(n: integer) => integer {
+        local result : integer;
+        local counter : integer;
+        
+        result := 1;
+        counter := 1;
+        
+        while (counter <= n) {
+            result := result * counter;
+            counter := counter + 1;
+        }
+        
+        return result;
+    }
+
+    func power(base: integer, exp: integer) => integer {
+        local result : integer;
+        local i : integer;
+        
+        result := 1;
+        i := 0;
+        
+        while (i < exp) {
+            result := result * base;
+            i := i + 1;
+        }
+        
+        return result;
+    }
+
+    func isEven(num: integer) => integer {
+        local remainder : integer;
+        local temp : integer;
+        local half : integer;
+        
+        half := num / 2;
+        temp := half * 2;
+        remainder := num - temp;
+        
+        if (remainder == 0) then {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+}

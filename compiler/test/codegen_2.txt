@@ -1,0 +1,34 @@
+class Student {
+    public constructor();
+    public func calculateGrade(marks: integer, total: integer) => float;
+    public func displayResult(grade: float) => void;
+};
+
+implement Student {
+    constructor() {
+        local studentID : integer;
+        studentID := 1001;
+    }
+
+    func calculateGrade(marks: integer, total: integer) => float {
+        local percentage : float;
+        local temp : integer;
+        
+        temp := marks * 100;
+        percentage := temp;
+        
+        return percentage;
+    }
+
+    func displayResult(grade: float) => void {
+        local pass : integer;
+        
+        if (grade >= 50.0) then {
+            pass := 1;
+            write pass;
+        } else {
+            pass := 0;
+            write pass;
+        }
+    }
+}

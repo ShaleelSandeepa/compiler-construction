@@ -1,0 +1,71 @@
+=== CODE GENERATION REPORT ===
+
+Total instructions generated: 23
+Code generation errors: 0
+
+Semantic Actions Summary:
+- Assignment operations: 8
+- Function calls: 0
+- Jump/branch operations: 2
+
+Purpose of each phase in code generation:
+1. AST traversal: Maps semantic actions to AST nodes
+2. Instruction generation: Converts high-level constructs to three-address code
+3. Memory allocation: Assigns memory locations using stack-based scheme
+4. Register allocation: Manages temporary variables using stack-based scheme
+
+=== GENERATED THREE-ADDRESS CODE ===
+
+; === PROGRAM START ===
+; Implementation: Student
+constructor:
+; Function: constructor
+  1: t0 := 1001
+  2: studentID := t0
+  3: return
+calculateGrade:
+; Function: calculateGrade
+  4: t1 := marks * 100
+  5: temp := t1
+  6: percentage := temp
+  7: return percentage
+displayResult:
+; Function: displayResult
+  8: t2 := grade >= 50.0
+  9: if_false t2 goto L0
+ 10: t3 := 1
+ 11: pass := t3
+ 12: write pass
+ 13: goto L1
+L0:
+ 14: t4 := 0
+ 15: pass := t4
+ 16: write pass
+L1:
+ 17: return
+ 18: halt
+; === PROGRAM END ===
+
+=== MEMORY ALLOCATION TABLE ===
+
+Register Allocation Scheme: Stack-based
+Memory Usage Scheme: Stack-based
+
+Variable        Type       Offset/Tag Size   Category
+--------        ----       ---------- ----   --------
+studentID       integer    0          4      variable
+t0              temp       4          4      temp
+marks           integer    8          4      variable
+total           integer    12         4      variable
+percentage      float      16         8      variable
+temp            integer    24         4      variable
+t1              temp       28         4      temp
+grade           float      32         8      variable
+pass            integer    40         4      variable
+t2              temp       44         4      temp
+t3              temp       48         4      temp
+t4              temp       52         4      temp
+
+Total stack space used: 56 bytes
+Total temporary variables: 5
+Total labels generated: 2

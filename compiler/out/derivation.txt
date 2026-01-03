@@ -1,0 +1,278 @@
+prog → classOrImplOrFuncList
+classOrImplOrFuncList → classOrImplOrFunc classOrImplOrFuncList
+classOrImplOrFunc → classDecl
+classDecl → class id isaIdSection { memberDeclList } ;
+isaIdSection → ε
+memberDeclList → visibility memberDecl memberDeclList
+visibility → public
+memberDecl → funcDecl ;
+funcDecl → funcHead
+funcHead → constructor ( fParams )
+fParams → ε
+memberDeclList → visibility memberDecl memberDeclList
+visibility → public
+memberDecl → funcDecl ;
+funcDecl → funcHead
+funcHead → func id ( fParams ) returnType
+fParams → id : type arraySizeList fParamsTailList
+type → integer
+arraySizeList → ε
+fParamsTailList → fParamsTail fParamsTailList
+fParamsTail → , id : type arraySizeList
+type → integer
+arraySizeList → ε
+fParamsTailList → ε
+returnType → => type
+type → float
+memberDeclList → visibility memberDecl memberDeclList
+visibility → public
+memberDecl → funcDecl ;
+funcDecl → funcHead
+funcHead → func id ( fParams ) returnType
+fParams → id : type arraySizeList fParamsTailList
+type → float
+arraySizeList → ε
+fParamsTailList → ε
+returnType → => type
+type → void
+memberDeclList → ε
+classOrImplOrFuncList → classOrImplOrFunc classOrImplOrFuncList
+classOrImplOrFunc → implDef
+implDef → implement id { funcDefList }
+funcDefList → funcDef funcDefList
+funcDef → funcHead funcBody
+funcHead → constructor ( fParams )
+fParams → ε
+funcBody → { varDeclOrStmtList }
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → localVarDecl
+localVarDecl → local varDecl ;
+varDecl → id : type arraySizeList
+type → integer
+arraySizeList → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → statement
+statement → simpleStmt ;
+simpleStmt → assignOrCall
+assignOrCall → id afterId
+afterId → idnestList := expr
+idnestList → ε
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → intLit
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+varDeclOrStmtList → ε
+funcDefList → funcDef funcDefList
+funcDef → funcHead funcBody
+funcHead → func id ( fParams ) returnType
+fParams → id : type arraySizeList fParamsTailList
+type → integer
+arraySizeList → ε
+fParamsTailList → fParamsTail fParamsTailList
+fParamsTail → , id : type arraySizeList
+type → integer
+arraySizeList → ε
+fParamsTailList → ε
+returnType → => type
+type → float
+funcBody → { varDeclOrStmtList }
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → localVarDecl
+localVarDecl → local varDecl ;
+varDecl → id : type arraySizeList
+type → float
+arraySizeList → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → localVarDecl
+localVarDecl → local varDecl ;
+varDecl → id : type arraySizeList
+type → integer
+arraySizeList → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → statement
+statement → simpleStmt ;
+simpleStmt → assignOrCall
+assignOrCall → id afterId
+afterId → idnestList := expr
+idnestList → ε
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → mulop factor term_prime
+factor → sign primary
+sign → ε
+primary → intLit
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → statement
+statement → simpleStmt ;
+simpleStmt → assignOrCall
+assignOrCall → id afterId
+afterId → idnestList := expr
+idnestList → ε
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → statement
+statement → simpleStmt ;
+simpleStmt → return expr
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+varDeclOrStmtList → ε
+funcDefList → funcDef funcDefList
+funcDef → funcHead funcBody
+funcHead → func id ( fParams ) returnType
+fParams → id : type arraySizeList fParamsTailList
+type → float
+arraySizeList → ε
+fParamsTailList → ε
+returnType → => type
+type → void
+funcBody → { varDeclOrStmtList }
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → localVarDecl
+localVarDecl → local varDecl ;
+varDecl → id : type arraySizeList
+type → integer
+arraySizeList → ε
+varDeclOrStmtList → varDeclOrStmt varDeclOrStmtList
+varDeclOrStmt → statement
+statement → if expr then statement else statement
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → ( expr ) primaryTail
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → relop arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → floatLit
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+statement → statBlock
+statBlock → { statementList }
+statementList → statement statementList
+statement → simpleStmt ;
+simpleStmt → assignOrCall
+assignOrCall → id afterId
+afterId → idnestList := expr
+idnestList → ε
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → intLit
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+statementList → statement statementList
+statement → simpleStmt ;
+simpleStmt → write expr
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+statementList → ε
+statement → statBlock
+statBlock → { statementList }
+statementList → statement statementList
+statement → simpleStmt ;
+simpleStmt → assignOrCall
+assignOrCall → id afterId
+afterId → idnestList := expr
+idnestList → ε
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → intLit
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+statementList → statement statementList
+statement → simpleStmt ;
+simpleStmt → write expr
+expr → arithExpr expr_prime
+arithExpr → term arithExpr_prime
+term → factor term_prime
+factor → sign primary
+sign → ε
+primary → variable primaryTail
+variable → idOrSelf idnestList
+idOrSelf → id
+idnestList → ε
+primaryTail → ε
+term_prime → ε
+arithExpr_prime → ε
+expr_prime → ε
+statementList → ε
+varDeclOrStmtList → ε
+funcDefList → ε
+classOrImplOrFuncList → ε

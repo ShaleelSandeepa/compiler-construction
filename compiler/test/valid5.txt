@@ -1,0 +1,41 @@
+class TestClass {
+    public func TestFunc(x0: integer, y0: integer) => integer;
+    public func UseFunc() => void;
+    public func TypeFunc(x: float) => float;
+};
+
+implement TestClass {
+    
+    func TypeFunc(x: float) => float {
+        local answer : float;
+        answer := x;
+        return answer;
+    }
+
+    func TestFunc(x0: integer, y0: integer) => integer {
+        local x : integer;
+        local y : integer;
+        local z : integer;
+        x := x0;
+        y := y0;
+        z := 0;
+
+        if ((x < y) > z) then {
+            z := x + y;
+        } else {
+            z := 0;
+        }
+        
+        while (z > 0) {
+            TestFunc(1, 2);
+            TypeFunc(0.44);
+        }
+    }
+
+    func UseFunc() => void {
+        TestFunc (11, 22);
+        local fvalue : float;
+        TypeFunc (0.53);
+    }
+
+}

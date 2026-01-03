@@ -1,0 +1,5 @@
+class TestClass {
+    private attribute x : integer[5];
+    public constructor();
+    public constructor();
+};

@@ -1,0 +1,250 @@
+Creating node: Program [class]
+Creating node: ClassDecl [Student]
+Creating node: Visibility [public]
+Creating node: FuncDecl [constructor]
+Creating node: FuncHead [constructor]
+Creating node: Visibility [public]
+Creating node: FuncDecl [func]
+Creating node: FuncHead [func]
+Creating node: FParams [marks]
+Creating node: Type [integer]
+Creating node: FParams [total]
+Creating node: Type [integer]
+Creating node: Type [float]
+Creating node: Visibility [public]
+Creating node: FuncDecl [func]
+Creating node: FuncHead [func]
+Creating node: FParams [grade]
+Creating node: Type [float]
+Creating node: Type [void]
+Creating node: ImplDef [Student]
+Creating node: FuncDef [constructor]
+Creating node: FuncHead [constructor]
+Creating node: VarDecl [studentID]
+Creating node: Type [integer]
+Creating node: Id [studentID]
+Creating node: Assign [:=]
+Creating node: Variable [studentID]
+Creating node: IntLit [1001]
+Creating node: FuncDef [func]
+Creating node: FuncHead [func]
+Creating node: FParams [marks]
+Creating node: Type [integer]
+Creating node: FParams [total]
+Creating node: Type [integer]
+Creating node: Type [float]
+Creating node: VarDecl [percentage]
+Creating node: Type [float]
+Creating node: VarDecl [temp]
+Creating node: Type [integer]
+Creating node: Id [temp]
+Creating node: Assign [:=]
+Creating node: Variable [temp]
+Creating node: Id [marks]
+Creating node: Variable [marks]
+Creating node: BinaryOp [*]
+Creating node: IntLit [100]
+Creating node: Id [percentage]
+Creating node: Assign [:=]
+Creating node: Variable [percentage]
+Creating node: Id [temp]
+Creating node: Variable [temp]
+Creating node: ReturnStmt [percentage]
+Creating node: Id [percentage]
+Creating node: Variable [percentage]
+Creating node: FuncDef [func]
+Creating node: FuncHead [func]
+Creating node: FParams [grade]
+Creating node: Type [float]
+Creating node: Type [void]
+Creating node: VarDecl [pass]
+Creating node: Type [integer]
+Creating node: IfStmt [(]
+Creating node: Id [grade]
+Creating node: Variable [grade]
+Creating node: BinaryOp [>=]
+Creating node: FloatLit [50.0]
+Creating node: Then [{]
+Creating node: Id [pass]
+Creating node: Assign [:=]
+Creating node: Variable [pass]
+Creating node: IntLit [1]
+Creating node: WriteStmt [pass]
+Creating node: Id [pass]
+Creating node: Variable [pass]
+Creating node: Else [{]
+Creating node: Id [pass]
+Creating node: Assign [:=]
+Creating node: Variable [pass]
+Creating node: IntLit [0]
+Creating node: WriteStmt [pass]
+Creating node: Id [pass]
+Creating node: Variable [pass]
+
+========================================
+          ABSTRACT SYNTAX TREE
+========================================
+└── Program (class)
+    
+    ├── ClassDecl (Student)
+    |   
+    |   ├── FuncDecl (constructor)
+    |   |   
+    |   |   ├── Visibility (public)
+    |   |   |   
+    |   |   └── FuncHead (constructor)
+    |   |       
+    |   ├── FuncDecl (func)
+    |   |   
+    |   |   ├── Visibility (public)
+    |   |   |   
+    |   |   └── FuncHead (calculateGrade)
+    |   |       
+    |   |       ├── FParams (marks)
+    |   |       |   
+    |   |       |   └── Type (integer)
+    |   |       |       
+    |   |       ├── FParams (total)
+    |   |       |   
+    |   |       |   └── Type (integer)
+    |   |       |       
+    |   |       └── Type (float)
+    |   |           
+    |   └── FuncDecl (func)
+    |       
+    |       ├── Visibility (public)
+    |       |   
+    |       └── FuncHead (displayResult)
+    |           
+    |           ├── FParams (grade)
+    |           |   
+    |           |   └── Type (float)
+    |           |       
+    |           └── Type (void)
+    |               
+    └── ImplDef (Student)
+        
+        ├── FuncDef (constructor)
+        |   
+        |   ├── FuncHead (constructor)
+        |   |   
+        |   ├── VarDecl (studentID)
+        |   |   
+        |   |   └── Type (integer)
+        |   |       
+        |   └── Assign (:=)
+        |       
+        |       ├── Variable (studentID)
+        |       |   
+        |       |   └── Id (studentID)
+        |       |       
+        |       └── IntLit (1001)
+        |           
+        ├── FuncDef (func)
+        |   
+        |   ├── FuncHead (calculateGrade)
+        |   |   
+        |   |   ├── FParams (marks)
+        |   |   |   
+        |   |   |   └── Type (integer)
+        |   |   |       
+        |   |   ├── FParams (total)
+        |   |   |   
+        |   |   |   └── Type (integer)
+        |   |   |       
+        |   |   └── Type (float)
+        |   |       
+        |   ├── VarDecl (percentage)
+        |   |   
+        |   |   └── Type (float)
+        |   |       
+        |   ├── VarDecl (temp)
+        |   |   
+        |   |   └── Type (integer)
+        |   |       
+        |   ├── Assign (:=)
+        |   |   
+        |   |   ├── Variable (temp)
+        |   |   |   
+        |   |   |   └── Id (temp)
+        |   |   |       
+        |   |   └── BinaryOp (*)
+        |   |       
+        |   |       ├── Variable (marks)
+        |   |       |   
+        |   |       |   └── Id (marks)
+        |   |       |       
+        |   |       └── IntLit (100)
+        |   |           
+        |   ├── Assign (:=)
+        |   |   
+        |   |   ├── Variable (percentage)
+        |   |   |   
+        |   |   |   └── Id (percentage)
+        |   |   |       
+        |   |   └── Variable (temp)
+        |   |       
+        |   |       └── Id (temp)
+        |   |           
+        |   └── ReturnStmt (percentage)
+        |       
+        |       └── Variable (percentage)
+        |           
+        |           └── Id (percentage)
+        |               
+        └── FuncDef (func)
+            
+            ├── FuncHead (displayResult)
+            |   
+            |   ├── FParams (grade)
+            |   |   
+            |   |   └── Type (float)
+            |   |       
+            |   └── Type (void)
+            |       
+            ├── VarDecl (pass)
+            |   
+            |   └── Type (integer)
+            |       
+            └── IfStmt (()
+                
+                ├── BinaryOp (>=)
+                |   
+                |   ├── Variable (grade)
+                |   |   
+                |   |   └── Id (grade)
+                |   |       
+                |   └── FloatLit (50.0)
+                |       
+                ├── Then ({)
+                |   
+                |   ├── Assign (:=)
+                |   |   
+                |   |   ├── Variable (pass)
+                |   |   |   
+                |   |   |   └── Id (pass)
+                |   |   |       
+                |   |   └── IntLit (1)
+                |   |       
+                |   └── WriteStmt (pass)
+                |       
+                |       └── Variable (pass)
+                |           
+                |           └── Id (pass)
+                |               
+                └── Else ({)
+                    
+                    ├── Assign (:=)
+                    |   
+                    |   ├── Variable (pass)
+                    |   |   
+                    |   |   └── Id (pass)
+                    |   |       
+                    |   └── IntLit (0)
+                    |       
+                    └── WriteStmt (pass)
+                        
+                        └── Variable (pass)
+                            
+                            └── Id (pass)
+                                

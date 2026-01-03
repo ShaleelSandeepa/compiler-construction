@@ -1,0 +1,56 @@
+class BankAccount {
+    public constructor();
+    public func deposit(amount: float, balance: float) => float;
+    public func withdraw(amount: float, balance: float) => float;
+    public func checkBalance(current: float, minimum: float) => integer;
+};
+
+implement BankAccount {
+    constructor() {
+        local accountNumber : integer;
+        local initialBalance : float;
+        
+        accountNumber := 5000;
+        initialBalance := 100.0;
+    }
+
+    func deposit(amount: float, balance: float) => float {
+        local newBalance : float;
+        
+        newBalance := balance + amount;
+        write newBalance;
+        
+        return newBalance;
+    }
+
+    func withdraw(amount: float, balance: float) => float {
+        local newBalance : float;
+        local canWithdraw : integer;
+        
+        if (balance >= amount) then {
+            newBalance := balance - amount;
+            canWithdraw := 1;
+            write newBalance;
+        } else {
+            newBalance := balance;
+            canWithdraw := 0;
+            write canWithdraw;
+        }
+        
+        return newBalance;
+    }
+
+    func checkBalance(current: float, minimum: float) => integer {
+        local status : integer;
+        
+        if (current < minimum) then {
+            status := 0;
+            write status;
+        } else {
+            status := 1;
+            write status;
+        }
+        
+        return status;
+    }
+}

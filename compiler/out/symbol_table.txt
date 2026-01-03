@@ -1,0 +1,125 @@
+=== SYMBOL TABLE GENERATION PHASE ===
+
+Processing top-level declaration: ClassDecl
+Entering class 'Student' scope
+Processing function declaration......
+  declaring constructor 'constructor'...
+  Declared function 'constructor' with 0 parameters with return type 'class Student'
+Processing function declaration......
+  declaring function 'calculateGrade'...
+  Declared function 'calculateGrade' with 2 parameters with return type 'float'
+Processing function declaration......
+  declaring function 'displayResult'...
+  Declared function 'displayResult' with 1 parameters with return type 'void'
+Exiting class 'Student' scope
+Processing sibling of kind: ImplDef
+Entering implementation scope for class 'Student'
+Processing function definition in implementation
+Found matching function declaration 'constructor' in class 'Student'
+Implementation has 0 parameters, declaration has 0
+Constructor detected, using class type 'Student'
+Created implementation function 'constructor' with 0 parameters with return type 'class Student'
+Entering function 'constructor' implementation scope
+Declared variable 'studentID' of type 'integer'
+Processing sibling of kind: Assign
+Exiting function 'constructor' implementation scope
+Processing function definition in implementation
+Found matching function declaration 'calculateGrade' in class 'Student'
+Implementation has 2 parameters, declaration has 2
+  Checking param 0 ('marks'): impl type='integer' vs decl type='integer'
+  Parameter 0 types match: integer
+  Checking param 1 ('total'): impl type='integer' vs decl type='integer'
+  Parameter 1 types match: integer
+Found return type at child 1: 'float'
+Created implementation function 'calculateGrade' with 2 parameters with return type 'float'
+Entering function 'calculateGrade' implementation scope
+Declared variable 'percentage' of type 'float'
+Processing sibling of kind: VarDecl
+Declared variable 'temp' of type 'integer'
+Processing sibling of kind: Assign
+Processing sibling of kind: Assign
+Processing sibling of kind: ReturnStmt
+Exiting function 'calculateGrade' implementation scope
+Processing function definition in implementation
+Found matching function declaration 'displayResult' in class 'Student'
+Implementation has 1 parameters, declaration has 1
+  Checking param 0 ('grade'): impl type='float' vs decl type='float'
+  Parameter 0 types match: float
+Found return type at child 1: 'void'
+Created implementation function 'displayResult' with 1 parameters with return type 'void'
+Entering function 'displayResult' implementation scope
+Declared variable 'pass' of type 'integer'
+Processing sibling of kind: IfStmt
+Processing sibling of kind: WriteStmt
+Processing sibling of kind: WriteStmt
+Exiting function 'displayResult' implementation scope
+Exiting implementation scope for class 'Student'
+
+=== FINAL SYMBOL TABLE ===
+╔══════════════════════════════════════════════════════════════════════════════════════╗
+║                                     SYMBOL TABLE                                     ║
+╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+║ Student             ║ Implemen ║ class Student   ║ Yes    ║    7 ║  11 ║  -          ║
+║ Student             ║ Class    ║ class Student   ║ Yes    ║    1 ║   7 ║ 0 parents   ║
+╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝
+
+┌─ Members of implementation for class 'Student' ─┐
+  ╔══════════════════════════════════════════════════════════════════════════════════════╗
+  ║                                     SYMBOL TABLE                                     ║
+  ╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+  ║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+  ╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+  ║ displayResult       ║ Func     ║ void            ║ Yes    ║   23 ║  10 ║ 1 params    ║
+  ║   └─ grade          ║ Param    ║ float           ║ Yes    ║    4 ║  31 ║  -          ║
+  ║ calculateGrade      ║ Func     ║ float           ║ Yes    ║   13 ║  10 ║ 2 params    ║
+  ║   └─ marks          ║ Param    ║ integer         ║ Yes    ║    3 ║  32 ║  -          ║
+  ║   └─ total          ║ Param    ║ integer         ║ Yes    ║    3 ║  48 ║  -          ║
+  ║ constructor         ║ Func     ║ class Student   ║ Yes    ║    8 ║   5 ║ 0 params    ║
+  ╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝
+  
+  ┌─ Members of function 'displayResult' ─┐
+    ╔══════════════════════════════════════════════════════════════════════════════════════╗
+    ║                                     SYMBOL TABLE                                     ║
+    ╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+    ║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+    ╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+    ║ pass                ║ Variable ║ integer         ║ Yes    ║   24 ║  15 ║  -          ║
+    ║ grade               ║ Paramete ║ float           ║ Yes    ║    4 ║  31 ║  -          ║
+    ╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝
+  
+  ┌─ Members of function 'calculateGrade' ─┐
+    ╔══════════════════════════════════════════════════════════════════════════════════════╗
+    ║                                     SYMBOL TABLE                                     ║
+    ╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+    ║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+    ╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+    ║ temp                ║ Variable ║ integer         ║ Yes    ║   15 ║  15 ║  -          ║
+    ║ percentage          ║ Variable ║ float           ║ Yes    ║   14 ║  15 ║  -          ║
+    ║ total               ║ Paramete ║ integer         ║ Yes    ║    3 ║  48 ║  -          ║
+    ║ marks               ║ Paramete ║ integer         ║ Yes    ║    3 ║  32 ║  -          ║
+    ╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝
+  
+  ┌─ Members of function 'constructor' ─┐
+    ╔══════════════════════════════════════════════════════════════════════════════════════╗
+    ║                                     SYMBOL TABLE                                     ║
+    ╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+    ║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+    ╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+    ║ studentID           ║ Variable ║ integer         ║ Yes    ║    9 ║  15 ║  -          ║
+    ╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝
+
+┌─ Members of class 'Student' ─┐
+  ╔══════════════════════════════════════════════════════════════════════════════════════╗
+  ║                                     SYMBOL TABLE                                     ║
+  ╠═════════════════════╦══════════╦═════════════════╦════════╦══════╦═════╦═════════════╣
+  ║ Symbol Name         ║ Kind     ║ Type            ║ Public ║ Line ║ Col ║ Additional  ║
+  ╠═════════════════════╬══════════╬═════════════════╬════════╬══════╬═════╬═════════════╣
+  ║ displayResult       ║ FuncDecl ║ void            ║ Yes    ║    4 ║  12 ║ 1 params    ║
+  ║   └─ grade          ║ Param    ║ float           ║ Yes    ║    4 ║  31 ║  -          ║
+  ║ calculateGrade      ║ FuncDecl ║ float           ║ Yes    ║    3 ║  12 ║ 2 params    ║
+  ║   └─ marks          ║ Param    ║ integer         ║ Yes    ║    3 ║  32 ║  -          ║
+  ║   └─ total          ║ Param    ║ integer         ║ Yes    ║    3 ║  48 ║  -          ║
+  ║ constructor         ║ FuncDecl ║ class Student   ║ Yes    ║    2 ║  12 ║ 0 params    ║
+  ╚═════════════════════╩══════════╩═════════════════╩════════╩══════╩═════╩═════════════╝

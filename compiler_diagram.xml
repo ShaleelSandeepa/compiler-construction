@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="Compiler Construction Project" etag="compiler_phases" version="21.6.5" type="device">
+  <diagram name="Compiler Phases" id="compiler-phases-diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Input Source Code -->
+        <mxCell id="source-code" value="📄 HLL Code / Source Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="50" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Frontend Container -->
+        <mxCell id="frontend-container" value="🔍 FRONTEND - ANALYSIS PHASE (✅ Implemented)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#F57C00;strokeWidth=3;fontSize=12;fontStyle=1;startSize=40;" vertex="1" parent="1">
+          <mxGeometry x="200" y="150" width="400" height="320" as="geometry" />
+        </mxCell>
+        
+        <!-- Lexical Analysis -->
+        <mxCell id="lexical" value="🔤 Lexical Analysis&#xa;Scanner/Tokenizer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;strokeWidth=2;fontSize=12;" vertex="1" parent="frontend-container">
+          <mxGeometry x="50" y="60" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Syntax Analysis -->
+        <mxCell id="syntax" value="📝 Syntax Analysis&#xa;Parser/AST Builder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;strokeWidth=2;fontSize=12;" vertex="1" parent="frontend-container">
+          <mxGeometry x="50" y="130" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Semantic Analysis -->
+        <mxCell id="semantic" value="🧠 Semantic Analysis&#xa;Type Checker/Symbol Table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;strokeWidth=2;fontSize=12;" vertex="1" parent="frontend-container">
+          <mxGeometry x="50" y="200" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Intermediate Code Generation -->
+        <mxCell id="intermediate" value="⚡ Intermediate Code Generation&#xa;Three-Address Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#4CAF50;strokeWidth=2;fontSize=12;" vertex="1" parent="frontend-container">
+          <mxGeometry x="50" y="270" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Backend Container -->
+        <mxCell id="backend-container" value="⚙️ BACKEND - SYNTHESIS PHASE (🔮 Future Work)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C2185B;strokeWidth=2;strokeDashArray=5 5;fontSize=12;fontStyle=1;startSize=40;" vertex="1" parent="1">
+          <mxGeometry x="200" y="510" width="400" height="180" as="geometry" />
+        </mxCell>
+        
+        <!-- Code Optimization -->
+        <mxCell id="optimization" value="🔧 Code Optimization&#xa;Performance Enhancement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#F44336;strokeWidth=1;strokeDashArray=3 3;fontSize=12;" vertex="1" parent="backend-container">
+          <mxGeometry x="50" y="60" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Code Generation -->
+        <mxCell id="codegen" value="🎯 Code Generation&#xa;Target Machine Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#F44336;strokeWidth=1;strokeDashArray=3 3;fontSize=12;" vertex="1" parent="backend-container">
+          <mxGeometry x="50" y="120" width="300" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Output Machine Code -->
+        <mxCell id="machine-code" value="💻 Machine Code / Target Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E8;strokeColor=#388E3C;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="730" width="200" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- Flow Arrows -->
+        
+        <!-- Source to Frontend -->
+        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#1976D2;" edge="1" parent="1" source="source-code" target="frontend-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Frontend Internal Flow -->
+        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="lexical" target="syntax">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="syntax" target="semantic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#4CAF50;" edge="1" parent="1" source="semantic" target="intermediate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Frontend to Backend -->
+        <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#F57C00;" edge="1" parent="1" source="frontend-container" target="backend-container">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Backend Internal Flow -->
+        <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#F44336;strokeDashArray=3 3;" edge="1" parent="1" source="optimization" target="codegen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Backend to Output -->
+        <mxCell id="arrow7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#C2185B;" edge="1" parent="1" source="backend-container" target="machine-code">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Legend Box -->
+        <mxCell id="legend" value="Legend:&#xa;✅ Implemented (Green - Solid)&#xa;🔮 Future Work (Red - Dashed)&#xa;📊 Input/Output (Blue/Green)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#757575;strokeWidth=1;fontSize=10;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="50" y="50" width="200" height="80" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,51 @@
+class ArrayProcessor {
+    public constructor();
+    public func findMax(size: integer) => integer;
+    public func sumElements(count: integer) => integer;
+};
+
+implement ArrayProcessor {
+    constructor() {
+        local arraySize : integer;
+        arraySize := 10;
+    }
+
+    func findMax(size: integer) => integer {
+        local max : integer;
+        local current : integer;
+        local index : integer;
+        
+        max := 0;
+        index := 0;
+        
+        while (index < size) {
+            read current;
+            if (current > max) then {
+                max := current;
+            } else {
+                max := max;
+            }
+            index := index + 1;
+        }
+        
+        return max;
+    }
+
+    func sumElements(count: integer) => integer {
+        local sum : integer;
+        local value : integer;
+        local i : integer;
+        
+        sum := 0;
+        i := 0;
+        
+        while (i < count) {
+            read value;
+            sum := sum + value;
+            i := i + 1;
+        }
+        
+        write sum;
+        return sum;
+    }
+}

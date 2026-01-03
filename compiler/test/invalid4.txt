@@ -1,0 +1,17 @@
+class TestClass {
+    public constructor(a:float);
+    public func TestFunc(x0: float, y0: integer) => void;
+};
+
+implement TestClass {
+    constructor(a:float) {
+        local z : float;
+    }
+
+    func TestFunc(x0: float, y0: integer) => integer {
+        local x : integer;
+        local y : integer;
+        x := x0;
+        y := y0;
+    }
+}
